@@ -1,0 +1,1 @@
+C:\modeltech64_10.5\win64\vsim.exe -do tb.do

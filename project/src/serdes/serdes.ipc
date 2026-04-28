@@ -1,0 +1,46 @@
+[General]
+ipc_version=4
+target_device=gw5ast138c-002
+type=Serdes
+version=1.2
+
+[Config]
+LANG=0
+Synthesis_tool=GowinSynthesis
+file=serdes
+module=SerDes_Top
+global_reset_enable=false
+
+[SDI%20PHY%3Asdi_phy%3ASDI_PHY_Top]
+ChannelSel=Lane2
+DIFFERENTIAL_SWING=900mV
+DRP_PORT=true
+FFEMODE=Auto
+FFE_C0=40
+FFE_C1=0
+FFE_CM=0
+LANG=0
+Line_Rate=2.97
+Loopback_Mode=OFF
+PLL_Selection=CPLL
+QuadSel=Q1
+RX_EXTERNAL_DATA_RATIO=1:1
+RX_INTERNAL_DATA_WIDTH=20
+RX_PN_Invert=false
+Reference_CLK_Frequency=148.5
+Reference_CLK_Source=Q1 REFCLK1
+SD_THRESHOLD=100mV
+Synthesis_tool=GowinSynthesis
+TX_EXTERNAL_DATA_RATIO=1:1
+TX_INTERNAL_DATA_WIDTH=20
+TX_PN_Invert=false
+file=sdi_phy
+module=SDI_PHY_Top
+recordlanes=Q1 Lane2
+target_device=gw5ast138c-002
+type=sdi_phy
+version=1.0
+
+[All_access]
+Q1_LANE2_RX=Q1_LANE2_RX -> Q1_MUX0 -> Q1_REFCLK1
+Q1_LANE2_TX=Q1_LANE2_TX -> Q1_CPLL2 -> Q1_MUX0 -> Q1_REFCLK1

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE gowin-synthesis-project>
+<Project>
+    <Version>beta</Version>
+    <Device id="GW5AST-138C" package="FCPBGA676A" speed="2" partNumber="GW5AST-LV138FPG676AC2/I1"/>
+    <FileList>
+        <File path="E:/prj/SDI_Scaler/Gowin_SDI_PHY_RefDesign/Gowin_SDI_PHY_RefDesign/project/src/sdi_audio_buffer_pro/sdi_audio_buffer_fifo/temp/FIFO/fifo_define.v" type="verilog"/>
+        <File path="E:/prj/SDI_Scaler/Gowin_SDI_PHY_RefDesign/Gowin_SDI_PHY_RefDesign/project/src/sdi_audio_buffer_pro/sdi_audio_buffer_fifo/temp/FIFO/fifo_parameter.v" type="verilog"/>
+        <File path="C:/Gowin/Gowin_V1.9.12.01_x64/IDE/ipcore/FIFO/data/edc.v" type="verilog"/>
+        <File path="C:/Gowin/Gowin_V1.9.12.01_x64/IDE/ipcore/FIFO/data/fifo.v" type="verilog"/>
+        <File path="C:/Gowin/Gowin_V1.9.12.01_x64/IDE/ipcore/FIFO/data/fifo_top.v" type="verilog"/>
+    </FileList>
+    <OptionList>
+        <Option type="disable_insert_pad" value="1"/>
+        <Option type="include_path" value="E:/prj/SDI_Scaler/Gowin_SDI_PHY_RefDesign/Gowin_SDI_PHY_RefDesign/project/src/sdi_audio_buffer_pro/sdi_audio_buffer_fifo/temp/FIFO"/>
+        <Option type="ip_version" value="1.1"/>
+        <Option type="output_file" value="sdi_audio_buffer_fifo.vg"/>
+        <Option type="output_template" value="sdi_audio_buffer_fifo_tmp.v"/>
+        <Option type="ram_balance" value="1"/>
+        <Option type="ram_rw_check" value="1"/>
+        <Option type="vcc" value="0.9"/>
+        <Option type="vccx" value="1.8"/>
+        <Option type="verilog_language" value="sysv-2017"/>
+    </OptionList>
+</Project>

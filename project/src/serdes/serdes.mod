@@ -1,0 +1,21 @@
+-type SERDES
+-path E:/prj/SDI_Scaler/Gowin_SDI_PHY_RefDesign/Gowin_SDI_PHY_RefDesign/project/src/serdes/
+-file_type vlg
+-file_name serdes
+-mod_name SerDes_Top
+-series GW5AST
+-device GW5AST-138
+-device_version C
+-package FCPBGA676A
+-part_number GW5AST-LV138FPG676AC2/I1
+
+
+-global_reset disable
+-protocol_module_name0 SDI_PHY_Top
+-SDI_PHY_Topprotocol_module_type sdi_phy
+-SDI_PHY_TopReferenceClockSource Q1REFCLK1
+-SDI_PHY_TopPLLSource CPLL
+-SDI_PHY_TopChannelSelection Q1Lane2
+-SDI_PHY_TopLinkRate 2.97
+-SDI_PHY_TopEnableDRP true
+-SDI_PHY_TopDRPPorts true

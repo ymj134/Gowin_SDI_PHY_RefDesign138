@@ -1,0 +1,39 @@
+<?xml version="1" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW5AST-138C" pn="GW5AST-LV138FPG676AC2/I1">gw5ast138c-002</Device>
+    <FileList>
+        <File path="src/adv7513_iic_init.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_osc/gowin_osc.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll/adv7513_pll.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll/adv7513_pll_mod.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll/sdi_rx_pll.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll/sdi_rx_pll_mod.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll/sys_pll.v" type="file.verilog" enable="1"/>
+        <File path="src/gowin_pll/sys_pll_mod.v" type="file.verilog" enable="1"/>
+        <File path="src/htol_cal.v" type="file.verilog" enable="1"/>
+        <File path="src/i2c_master/i2c_master.v" type="file.verilog" enable="1"/>
+        <File path="src/i2s_interface/i2s_clkdiv4/i2s_clkdiv4.v" type="file.verilog" enable="1"/>
+        <File path="src/i2s_interface/i2s_output_pcm5102.v" type="file.verilog" enable="1"/>
+        <File path="src/i2s_interface/i2s_sample_pcm2706.v" type="file.verilog" enable="1"/>
+        <File path="src/interlaced_gen_1080.v" type="file.verilog" enable="1"/>
+        <File path="src/key_debounceN.v" type="file.verilog" enable="1"/>
+        <File path="src/pll_init.v" type="file.verilog" enable="1"/>
+        <File path="src/rgb_to_yc/rgb_yc422.v" type="file.verilog" enable="1"/>
+        <File path="src/sdi_audio_buffer_pro/sdi_audio_buffer_fifo/sdi_audio_buffer_fifo.v" type="file.verilog" enable="1"/>
+        <File path="src/sdi_audio_buffer_pro/sdi_audio_buffer_pro.v" type="file.verilog" enable="1"/>
+        <File path="src/sdi_decoder/sdi_decoder.v" type="file.verilog" enable="1"/>
+        <File path="src/sdi_encoder/sdi_encoder.v" type="file.verilog" enable="1"/>
+        <File path="src/serdes/sdi_phy/sdi_phy.v" type="file.verilog" enable="1"/>
+        <File path="src/serdes/serdes.v" type="file.verilog" enable="1"/>
+        <File path="src/serdes/upar_arbiter/upar_arbiter.v" type="file.verilog" enable="1"/>
+        <File path="src/testpattern.v" type="file.verilog" enable="1"/>
+        <File path="src/video_top.v" type="file.verilog" enable="1"/>
+        <File path="src/yc_to_rgb/yc422_rgb.v" type="file.verilog" enable="1"/>
+        <File path="src/dk_video.cst" type="file.cst" enable="1"/>
+        <File path="src/dk_video.sdc" type="file.sdc" enable="1"/>
+        <File path="src/dk_video.rao" type="file.gao" enable="1"/>
+    </FileList>
+</Project>

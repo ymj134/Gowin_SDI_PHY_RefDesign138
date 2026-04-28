@@ -1,0 +1,2 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Module name="sdi_audio_buffer_fifo" Register="60" Alu="6" Lut="45" Bsram="3" T_Register="60(60)" T_Alu="6(6)" T_Lut="45(45)" T_Bsram="3(3)"/>

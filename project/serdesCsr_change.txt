@@ -1,0 +1,8 @@
+serdes route:
+serdes route:
+LANE1_PCS_TX_O_FABRIC_CLK dest to rmux;
+serdes csr add:
+0x808728 = 0x00800000
+
+serdes route:
+serdes route:

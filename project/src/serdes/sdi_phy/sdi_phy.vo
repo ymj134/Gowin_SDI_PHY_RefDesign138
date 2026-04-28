@@ -1,0 +1,1257 @@
+//Copyright (C)2014-2025 Gowin Semiconductor Corporation.
+//All rights reserved.
+//File Title: Post-PnR Verilog Simulation Model file
+//Tool Version: V1.9.12.01 (64-bit)
+//Created Time: Fri Jan 16 18:01:18 2026
+
+`timescale 100 ps/100 ps
+module SDI_PHY_Top(
+	serdes_pcs_tx_clk_i,
+	serdes_pcs_rx_clk_i,
+	serdes_rxdata_i,
+	pma_rst_n_i,
+	pcs_tx_rst_i,
+	tx_fifo_wren_i,
+	tx_data_i,
+	pcs_rx_rst_i,
+	rx_fifo_rden_i,
+	drp_addr_i,
+	drp_wren_i,
+	drp_wrdata_i,
+	drp_strb_i,
+	drp_rden_i,
+	drp_clk_i,
+	drp_ready_i,
+	drp_rdvld_i,
+	drp_rddata_i,
+	drp_resp_i,
+	serdes_pma_rst_n_o,
+	serdes_fabric_tx_clk_o,
+	serdes_txdata_o,
+	serdes_tx_fifo_wren_o,
+	serdes_pcs_tx_rst_o,
+	serdes_fabric_rx_clk_o,
+	serdes_rx_fifo_rden_o,
+	serdes_pcs_rx_rst_o,
+	tx_clk_o,
+	rx_clk_o,
+	rx_data_o,
+	drp_clk_o,
+	drp_ready_o,
+	drp_rdvld_o,
+	drp_rddata_o,
+	drp_resp_o,
+	drp_addr_o,
+	drp_wren_o,
+	drp_wrdata_o,
+	drp_strb_o,
+	drp_rden_o
+);
+input serdes_pcs_tx_clk_i;
+input serdes_pcs_rx_clk_i;
+input [87:0] serdes_rxdata_i;
+input pma_rst_n_i;
+input pcs_tx_rst_i;
+input tx_fifo_wren_i;
+input [79:0] tx_data_i;
+input pcs_rx_rst_i;
+input rx_fifo_rden_i;
+input [23:0] drp_addr_i;
+input drp_wren_i;
+input [31:0] drp_wrdata_i;
+input [7:0] drp_strb_i;
+input drp_rden_i;
+input drp_clk_i;
+input drp_ready_i;
+input drp_rdvld_i;
+input [31:0] drp_rddata_i;
+input drp_resp_i;
+output serdes_pma_rst_n_o;
+output serdes_fabric_tx_clk_o;
+output [79:0] serdes_txdata_o;
+output serdes_tx_fifo_wren_o;
+output serdes_pcs_tx_rst_o;
+output serdes_fabric_rx_clk_o;
+output serdes_rx_fifo_rden_o;
+output serdes_pcs_rx_rst_o;
+output tx_clk_o;
+output rx_clk_o;
+output [87:0] rx_data_o;
+output drp_clk_o;
+output drp_ready_o;
+output drp_rdvld_o;
+output [31:0] drp_rddata_o;
+output drp_resp_o;
+output [23:0] drp_addr_o;
+output drp_wren_o;
+output [31:0] drp_wrdata_o;
+output [7:0] drp_strb_o;
+output drp_rden_o;
+wire GND;
+wire VCC;
+wire [23:0] drp_addr_i;
+wire [23:0] drp_addr_o;
+wire drp_clk_i;
+wire drp_clk_o;
+wire [31:0] drp_rddata_i;
+wire [31:0] drp_rddata_o;
+wire drp_rden_i;
+wire drp_rden_o;
+wire drp_rdvld_i;
+wire drp_rdvld_o;
+wire drp_ready_i;
+wire drp_ready_o;
+wire drp_resp_i;
+wire drp_resp_o;
+wire [7:0] drp_strb_i;
+wire [7:0] drp_strb_o;
+wire [31:0] drp_wrdata_i;
+wire [31:0] drp_wrdata_o;
+wire drp_wren_i;
+wire drp_wren_o;
+wire pcs_rx_rst_i;
+wire pcs_tx_rst_i;
+wire pma_rst_n_i;
+wire rx_clk_o;
+wire [87:0] rx_data_o;
+wire rx_fifo_rden_i;
+wire serdes_fabric_rx_clk_o;
+wire serdes_fabric_tx_clk_o;
+wire serdes_pcs_rx_clk_i;
+wire serdes_pcs_rx_rst_o;
+wire serdes_pcs_tx_clk_i;
+wire serdes_pcs_tx_rst_o;
+wire serdes_pma_rst_n_o;
+wire serdes_rx_fifo_rden_o;
+wire [87:0] serdes_rxdata_i;
+wire serdes_tx_fifo_wren_o;
+wire [79:0] serdes_txdata_o;
+wire tx_clk_o;
+wire [79:0] tx_data_i;
+wire tx_fifo_wren_i;
+VCC VCC_cZ (
+  .V(VCC)
+);
+GND GND_cZ (
+  .G(GND)
+);
+GSR GSR (
+	.GSRI(VCC)
+);
+IBUF gowin_buf_0 (
+	.I(pma_rst_n_i),
+	.O(serdes_pma_rst_n_o)
+);
+OBUF gowin_buf_1 (
+	.I(serdes_pcs_tx_clk_i),
+	.O(serdes_fabric_tx_clk_o)
+);
+IBUF gowin_buf_2 (
+	.I(tx_data_i[0]),
+	.O(serdes_txdata_o[0])
+);
+IBUF gowin_buf_3 (
+	.I(tx_data_i[1]),
+	.O(serdes_txdata_o[1])
+);
+IBUF gowin_buf_4 (
+	.I(tx_data_i[2]),
+	.O(serdes_txdata_o[2])
+);
+IBUF gowin_buf_5 (
+	.I(tx_data_i[3]),
+	.O(serdes_txdata_o[3])
+);
+IBUF gowin_buf_6 (
+	.I(tx_data_i[4]),
+	.O(serdes_txdata_o[4])
+);
+IBUF gowin_buf_7 (
+	.I(tx_data_i[5]),
+	.O(serdes_txdata_o[5])
+);
+IBUF gowin_buf_8 (
+	.I(tx_data_i[6]),
+	.O(serdes_txdata_o[6])
+);
+IBUF gowin_buf_9 (
+	.I(tx_data_i[7]),
+	.O(serdes_txdata_o[7])
+);
+IBUF gowin_buf_10 (
+	.I(tx_data_i[8]),
+	.O(serdes_txdata_o[8])
+);
+IBUF gowin_buf_11 (
+	.I(tx_data_i[9]),
+	.O(serdes_txdata_o[9])
+);
+IBUF gowin_buf_12 (
+	.I(tx_data_i[10]),
+	.O(serdes_txdata_o[10])
+);
+IBUF gowin_buf_13 (
+	.I(tx_data_i[11]),
+	.O(serdes_txdata_o[11])
+);
+IBUF gowin_buf_14 (
+	.I(tx_data_i[12]),
+	.O(serdes_txdata_o[12])
+);
+IBUF gowin_buf_15 (
+	.I(tx_data_i[13]),
+	.O(serdes_txdata_o[13])
+);
+IBUF gowin_buf_16 (
+	.I(tx_data_i[14]),
+	.O(serdes_txdata_o[14])
+);
+IBUF gowin_buf_17 (
+	.I(tx_data_i[15]),
+	.O(serdes_txdata_o[15])
+);
+IBUF gowin_buf_18 (
+	.I(tx_data_i[16]),
+	.O(serdes_txdata_o[16])
+);
+IBUF gowin_buf_19 (
+	.I(tx_data_i[17]),
+	.O(serdes_txdata_o[17])
+);
+IBUF gowin_buf_20 (
+	.I(tx_data_i[18]),
+	.O(serdes_txdata_o[18])
+);
+IBUF gowin_buf_21 (
+	.I(tx_data_i[19]),
+	.O(serdes_txdata_o[19])
+);
+IBUF gowin_buf_22 (
+	.I(tx_data_i[20]),
+	.O(serdes_txdata_o[20])
+);
+IBUF gowin_buf_23 (
+	.I(tx_data_i[21]),
+	.O(serdes_txdata_o[21])
+);
+IBUF gowin_buf_24 (
+	.I(tx_data_i[22]),
+	.O(serdes_txdata_o[22])
+);
+IBUF gowin_buf_25 (
+	.I(tx_data_i[23]),
+	.O(serdes_txdata_o[23])
+);
+IBUF gowin_buf_26 (
+	.I(tx_data_i[24]),
+	.O(serdes_txdata_o[24])
+);
+IBUF gowin_buf_27 (
+	.I(tx_data_i[25]),
+	.O(serdes_txdata_o[25])
+);
+IBUF gowin_buf_28 (
+	.I(tx_data_i[26]),
+	.O(serdes_txdata_o[26])
+);
+IBUF gowin_buf_29 (
+	.I(tx_data_i[27]),
+	.O(serdes_txdata_o[27])
+);
+IBUF gowin_buf_30 (
+	.I(tx_data_i[28]),
+	.O(serdes_txdata_o[28])
+);
+IBUF gowin_buf_31 (
+	.I(tx_data_i[29]),
+	.O(serdes_txdata_o[29])
+);
+IBUF gowin_buf_32 (
+	.I(tx_data_i[30]),
+	.O(serdes_txdata_o[30])
+);
+IBUF gowin_buf_33 (
+	.I(tx_data_i[31]),
+	.O(serdes_txdata_o[31])
+);
+IBUF gowin_buf_34 (
+	.I(tx_data_i[32]),
+	.O(serdes_txdata_o[32])
+);
+IBUF gowin_buf_35 (
+	.I(tx_data_i[33]),
+	.O(serdes_txdata_o[33])
+);
+IBUF gowin_buf_36 (
+	.I(tx_data_i[34]),
+	.O(serdes_txdata_o[34])
+);
+IBUF gowin_buf_37 (
+	.I(tx_data_i[35]),
+	.O(serdes_txdata_o[35])
+);
+IBUF gowin_buf_38 (
+	.I(tx_data_i[36]),
+	.O(serdes_txdata_o[36])
+);
+IBUF gowin_buf_39 (
+	.I(tx_data_i[37]),
+	.O(serdes_txdata_o[37])
+);
+IBUF gowin_buf_40 (
+	.I(tx_data_i[38]),
+	.O(serdes_txdata_o[38])
+);
+IBUF gowin_buf_41 (
+	.I(tx_data_i[39]),
+	.O(serdes_txdata_o[39])
+);
+IBUF gowin_buf_42 (
+	.I(tx_data_i[40]),
+	.O(serdes_txdata_o[40])
+);
+IBUF gowin_buf_43 (
+	.I(tx_data_i[41]),
+	.O(serdes_txdata_o[41])
+);
+IBUF gowin_buf_44 (
+	.I(tx_data_i[42]),
+	.O(serdes_txdata_o[42])
+);
+IBUF gowin_buf_45 (
+	.I(tx_data_i[43]),
+	.O(serdes_txdata_o[43])
+);
+IBUF gowin_buf_46 (
+	.I(tx_data_i[44]),
+	.O(serdes_txdata_o[44])
+);
+IBUF gowin_buf_47 (
+	.I(tx_data_i[45]),
+	.O(serdes_txdata_o[45])
+);
+IBUF gowin_buf_48 (
+	.I(tx_data_i[46]),
+	.O(serdes_txdata_o[46])
+);
+IBUF gowin_buf_49 (
+	.I(tx_data_i[47]),
+	.O(serdes_txdata_o[47])
+);
+IBUF gowin_buf_50 (
+	.I(tx_data_i[48]),
+	.O(serdes_txdata_o[48])
+);
+IBUF gowin_buf_51 (
+	.I(tx_data_i[49]),
+	.O(serdes_txdata_o[49])
+);
+IBUF gowin_buf_52 (
+	.I(tx_data_i[50]),
+	.O(serdes_txdata_o[50])
+);
+IBUF gowin_buf_53 (
+	.I(tx_data_i[51]),
+	.O(serdes_txdata_o[51])
+);
+IBUF gowin_buf_54 (
+	.I(tx_data_i[52]),
+	.O(serdes_txdata_o[52])
+);
+IBUF gowin_buf_55 (
+	.I(tx_data_i[53]),
+	.O(serdes_txdata_o[53])
+);
+IBUF gowin_buf_56 (
+	.I(tx_data_i[54]),
+	.O(serdes_txdata_o[54])
+);
+IBUF gowin_buf_57 (
+	.I(tx_data_i[55]),
+	.O(serdes_txdata_o[55])
+);
+IBUF gowin_buf_58 (
+	.I(tx_data_i[56]),
+	.O(serdes_txdata_o[56])
+);
+IBUF gowin_buf_59 (
+	.I(tx_data_i[57]),
+	.O(serdes_txdata_o[57])
+);
+IBUF gowin_buf_60 (
+	.I(tx_data_i[58]),
+	.O(serdes_txdata_o[58])
+);
+IBUF gowin_buf_61 (
+	.I(tx_data_i[59]),
+	.O(serdes_txdata_o[59])
+);
+IBUF gowin_buf_62 (
+	.I(tx_data_i[60]),
+	.O(serdes_txdata_o[60])
+);
+IBUF gowin_buf_63 (
+	.I(tx_data_i[61]),
+	.O(serdes_txdata_o[61])
+);
+IBUF gowin_buf_64 (
+	.I(tx_data_i[62]),
+	.O(serdes_txdata_o[62])
+);
+IBUF gowin_buf_65 (
+	.I(tx_data_i[63]),
+	.O(serdes_txdata_o[63])
+);
+IBUF gowin_buf_66 (
+	.I(tx_data_i[64]),
+	.O(serdes_txdata_o[64])
+);
+IBUF gowin_buf_67 (
+	.I(tx_data_i[65]),
+	.O(serdes_txdata_o[65])
+);
+IBUF gowin_buf_68 (
+	.I(tx_data_i[66]),
+	.O(serdes_txdata_o[66])
+);
+IBUF gowin_buf_69 (
+	.I(tx_data_i[67]),
+	.O(serdes_txdata_o[67])
+);
+IBUF gowin_buf_70 (
+	.I(tx_data_i[68]),
+	.O(serdes_txdata_o[68])
+);
+IBUF gowin_buf_71 (
+	.I(tx_data_i[69]),
+	.O(serdes_txdata_o[69])
+);
+IBUF gowin_buf_72 (
+	.I(tx_data_i[70]),
+	.O(serdes_txdata_o[70])
+);
+IBUF gowin_buf_73 (
+	.I(tx_data_i[71]),
+	.O(serdes_txdata_o[71])
+);
+IBUF gowin_buf_74 (
+	.I(tx_data_i[72]),
+	.O(serdes_txdata_o[72])
+);
+IBUF gowin_buf_75 (
+	.I(tx_data_i[73]),
+	.O(serdes_txdata_o[73])
+);
+IBUF gowin_buf_76 (
+	.I(tx_data_i[74]),
+	.O(serdes_txdata_o[74])
+);
+IBUF gowin_buf_77 (
+	.I(tx_data_i[75]),
+	.O(serdes_txdata_o[75])
+);
+IBUF gowin_buf_78 (
+	.I(tx_data_i[76]),
+	.O(serdes_txdata_o[76])
+);
+IBUF gowin_buf_79 (
+	.I(tx_data_i[77]),
+	.O(serdes_txdata_o[77])
+);
+IBUF gowin_buf_80 (
+	.I(tx_data_i[78]),
+	.O(serdes_txdata_o[78])
+);
+IBUF gowin_buf_81 (
+	.I(tx_data_i[79]),
+	.O(serdes_txdata_o[79])
+);
+IBUF gowin_buf_82 (
+	.I(tx_fifo_wren_i),
+	.O(serdes_tx_fifo_wren_o)
+);
+IBUF gowin_buf_83 (
+	.I(pcs_tx_rst_i),
+	.O(serdes_pcs_tx_rst_o)
+);
+OBUF gowin_buf_84 (
+	.I(serdes_pcs_rx_clk_i),
+	.O(serdes_fabric_rx_clk_o)
+);
+IBUF gowin_buf_85 (
+	.I(rx_fifo_rden_i),
+	.O(serdes_rx_fifo_rden_o)
+);
+IBUF gowin_buf_86 (
+	.I(pcs_rx_rst_i),
+	.O(serdes_pcs_rx_rst_o)
+);
+OBUF gowin_buf_87 (
+	.I(serdes_pcs_tx_clk_i),
+	.O(tx_clk_o)
+);
+OBUF gowin_buf_88 (
+	.I(serdes_pcs_rx_clk_i),
+	.O(rx_clk_o)
+);
+IBUF gowin_buf_89 (
+	.I(serdes_rxdata_i[0]),
+	.O(rx_data_o[0])
+);
+IBUF gowin_buf_90 (
+	.I(serdes_rxdata_i[1]),
+	.O(rx_data_o[1])
+);
+IBUF gowin_buf_91 (
+	.I(serdes_rxdata_i[2]),
+	.O(rx_data_o[2])
+);
+IBUF gowin_buf_92 (
+	.I(serdes_rxdata_i[3]),
+	.O(rx_data_o[3])
+);
+IBUF gowin_buf_93 (
+	.I(serdes_rxdata_i[4]),
+	.O(rx_data_o[4])
+);
+IBUF gowin_buf_94 (
+	.I(serdes_rxdata_i[5]),
+	.O(rx_data_o[5])
+);
+IBUF gowin_buf_95 (
+	.I(serdes_rxdata_i[6]),
+	.O(rx_data_o[6])
+);
+IBUF gowin_buf_96 (
+	.I(serdes_rxdata_i[7]),
+	.O(rx_data_o[7])
+);
+IBUF gowin_buf_97 (
+	.I(serdes_rxdata_i[8]),
+	.O(rx_data_o[8])
+);
+IBUF gowin_buf_98 (
+	.I(serdes_rxdata_i[9]),
+	.O(rx_data_o[9])
+);
+IBUF gowin_buf_99 (
+	.I(serdes_rxdata_i[10]),
+	.O(rx_data_o[10])
+);
+IBUF gowin_buf_100 (
+	.I(serdes_rxdata_i[11]),
+	.O(rx_data_o[11])
+);
+IBUF gowin_buf_101 (
+	.I(serdes_rxdata_i[12]),
+	.O(rx_data_o[12])
+);
+IBUF gowin_buf_102 (
+	.I(serdes_rxdata_i[13]),
+	.O(rx_data_o[13])
+);
+IBUF gowin_buf_103 (
+	.I(serdes_rxdata_i[14]),
+	.O(rx_data_o[14])
+);
+IBUF gowin_buf_104 (
+	.I(serdes_rxdata_i[15]),
+	.O(rx_data_o[15])
+);
+IBUF gowin_buf_105 (
+	.I(serdes_rxdata_i[16]),
+	.O(rx_data_o[16])
+);
+IBUF gowin_buf_106 (
+	.I(serdes_rxdata_i[17]),
+	.O(rx_data_o[17])
+);
+IBUF gowin_buf_107 (
+	.I(serdes_rxdata_i[18]),
+	.O(rx_data_o[18])
+);
+IBUF gowin_buf_108 (
+	.I(serdes_rxdata_i[19]),
+	.O(rx_data_o[19])
+);
+IBUF gowin_buf_109 (
+	.I(serdes_rxdata_i[20]),
+	.O(rx_data_o[20])
+);
+IBUF gowin_buf_110 (
+	.I(serdes_rxdata_i[21]),
+	.O(rx_data_o[21])
+);
+IBUF gowin_buf_111 (
+	.I(serdes_rxdata_i[22]),
+	.O(rx_data_o[22])
+);
+IBUF gowin_buf_112 (
+	.I(serdes_rxdata_i[23]),
+	.O(rx_data_o[23])
+);
+IBUF gowin_buf_113 (
+	.I(serdes_rxdata_i[24]),
+	.O(rx_data_o[24])
+);
+IBUF gowin_buf_114 (
+	.I(serdes_rxdata_i[25]),
+	.O(rx_data_o[25])
+);
+IBUF gowin_buf_115 (
+	.I(serdes_rxdata_i[26]),
+	.O(rx_data_o[26])
+);
+IBUF gowin_buf_116 (
+	.I(serdes_rxdata_i[27]),
+	.O(rx_data_o[27])
+);
+IBUF gowin_buf_117 (
+	.I(serdes_rxdata_i[28]),
+	.O(rx_data_o[28])
+);
+IBUF gowin_buf_118 (
+	.I(serdes_rxdata_i[29]),
+	.O(rx_data_o[29])
+);
+IBUF gowin_buf_119 (
+	.I(serdes_rxdata_i[30]),
+	.O(rx_data_o[30])
+);
+IBUF gowin_buf_120 (
+	.I(serdes_rxdata_i[31]),
+	.O(rx_data_o[31])
+);
+IBUF gowin_buf_121 (
+	.I(serdes_rxdata_i[32]),
+	.O(rx_data_o[32])
+);
+IBUF gowin_buf_122 (
+	.I(serdes_rxdata_i[33]),
+	.O(rx_data_o[33])
+);
+IBUF gowin_buf_123 (
+	.I(serdes_rxdata_i[34]),
+	.O(rx_data_o[34])
+);
+IBUF gowin_buf_124 (
+	.I(serdes_rxdata_i[35]),
+	.O(rx_data_o[35])
+);
+IBUF gowin_buf_125 (
+	.I(serdes_rxdata_i[36]),
+	.O(rx_data_o[36])
+);
+IBUF gowin_buf_126 (
+	.I(serdes_rxdata_i[37]),
+	.O(rx_data_o[37])
+);
+IBUF gowin_buf_127 (
+	.I(serdes_rxdata_i[38]),
+	.O(rx_data_o[38])
+);
+IBUF gowin_buf_128 (
+	.I(serdes_rxdata_i[39]),
+	.O(rx_data_o[39])
+);
+IBUF gowin_buf_129 (
+	.I(serdes_rxdata_i[40]),
+	.O(rx_data_o[40])
+);
+IBUF gowin_buf_130 (
+	.I(serdes_rxdata_i[41]),
+	.O(rx_data_o[41])
+);
+IBUF gowin_buf_131 (
+	.I(serdes_rxdata_i[42]),
+	.O(rx_data_o[42])
+);
+IBUF gowin_buf_132 (
+	.I(serdes_rxdata_i[43]),
+	.O(rx_data_o[43])
+);
+IBUF gowin_buf_133 (
+	.I(serdes_rxdata_i[44]),
+	.O(rx_data_o[44])
+);
+IBUF gowin_buf_134 (
+	.I(serdes_rxdata_i[45]),
+	.O(rx_data_o[45])
+);
+IBUF gowin_buf_135 (
+	.I(serdes_rxdata_i[46]),
+	.O(rx_data_o[46])
+);
+IBUF gowin_buf_136 (
+	.I(serdes_rxdata_i[47]),
+	.O(rx_data_o[47])
+);
+IBUF gowin_buf_137 (
+	.I(serdes_rxdata_i[48]),
+	.O(rx_data_o[48])
+);
+IBUF gowin_buf_138 (
+	.I(serdes_rxdata_i[49]),
+	.O(rx_data_o[49])
+);
+IBUF gowin_buf_139 (
+	.I(serdes_rxdata_i[50]),
+	.O(rx_data_o[50])
+);
+IBUF gowin_buf_140 (
+	.I(serdes_rxdata_i[51]),
+	.O(rx_data_o[51])
+);
+IBUF gowin_buf_141 (
+	.I(serdes_rxdata_i[52]),
+	.O(rx_data_o[52])
+);
+IBUF gowin_buf_142 (
+	.I(serdes_rxdata_i[53]),
+	.O(rx_data_o[53])
+);
+IBUF gowin_buf_143 (
+	.I(serdes_rxdata_i[54]),
+	.O(rx_data_o[54])
+);
+IBUF gowin_buf_144 (
+	.I(serdes_rxdata_i[55]),
+	.O(rx_data_o[55])
+);
+IBUF gowin_buf_145 (
+	.I(serdes_rxdata_i[56]),
+	.O(rx_data_o[56])
+);
+IBUF gowin_buf_146 (
+	.I(serdes_rxdata_i[57]),
+	.O(rx_data_o[57])
+);
+IBUF gowin_buf_147 (
+	.I(serdes_rxdata_i[58]),
+	.O(rx_data_o[58])
+);
+IBUF gowin_buf_148 (
+	.I(serdes_rxdata_i[59]),
+	.O(rx_data_o[59])
+);
+IBUF gowin_buf_149 (
+	.I(serdes_rxdata_i[60]),
+	.O(rx_data_o[60])
+);
+IBUF gowin_buf_150 (
+	.I(serdes_rxdata_i[61]),
+	.O(rx_data_o[61])
+);
+IBUF gowin_buf_151 (
+	.I(serdes_rxdata_i[62]),
+	.O(rx_data_o[62])
+);
+IBUF gowin_buf_152 (
+	.I(serdes_rxdata_i[63]),
+	.O(rx_data_o[63])
+);
+IBUF gowin_buf_153 (
+	.I(serdes_rxdata_i[64]),
+	.O(rx_data_o[64])
+);
+IBUF gowin_buf_154 (
+	.I(serdes_rxdata_i[65]),
+	.O(rx_data_o[65])
+);
+IBUF gowin_buf_155 (
+	.I(serdes_rxdata_i[66]),
+	.O(rx_data_o[66])
+);
+IBUF gowin_buf_156 (
+	.I(serdes_rxdata_i[67]),
+	.O(rx_data_o[67])
+);
+IBUF gowin_buf_157 (
+	.I(serdes_rxdata_i[68]),
+	.O(rx_data_o[68])
+);
+IBUF gowin_buf_158 (
+	.I(serdes_rxdata_i[69]),
+	.O(rx_data_o[69])
+);
+IBUF gowin_buf_159 (
+	.I(serdes_rxdata_i[70]),
+	.O(rx_data_o[70])
+);
+IBUF gowin_buf_160 (
+	.I(serdes_rxdata_i[71]),
+	.O(rx_data_o[71])
+);
+IBUF gowin_buf_161 (
+	.I(serdes_rxdata_i[72]),
+	.O(rx_data_o[72])
+);
+IBUF gowin_buf_162 (
+	.I(serdes_rxdata_i[73]),
+	.O(rx_data_o[73])
+);
+IBUF gowin_buf_163 (
+	.I(serdes_rxdata_i[74]),
+	.O(rx_data_o[74])
+);
+IBUF gowin_buf_164 (
+	.I(serdes_rxdata_i[75]),
+	.O(rx_data_o[75])
+);
+IBUF gowin_buf_165 (
+	.I(serdes_rxdata_i[76]),
+	.O(rx_data_o[76])
+);
+IBUF gowin_buf_166 (
+	.I(serdes_rxdata_i[77]),
+	.O(rx_data_o[77])
+);
+IBUF gowin_buf_167 (
+	.I(serdes_rxdata_i[78]),
+	.O(rx_data_o[78])
+);
+IBUF gowin_buf_168 (
+	.I(serdes_rxdata_i[79]),
+	.O(rx_data_o[79])
+);
+IBUF gowin_buf_169 (
+	.I(serdes_rxdata_i[80]),
+	.O(rx_data_o[80])
+);
+IBUF gowin_buf_170 (
+	.I(serdes_rxdata_i[81]),
+	.O(rx_data_o[81])
+);
+IBUF gowin_buf_171 (
+	.I(serdes_rxdata_i[82]),
+	.O(rx_data_o[82])
+);
+IBUF gowin_buf_172 (
+	.I(serdes_rxdata_i[83]),
+	.O(rx_data_o[83])
+);
+IBUF gowin_buf_173 (
+	.I(serdes_rxdata_i[84]),
+	.O(rx_data_o[84])
+);
+IBUF gowin_buf_174 (
+	.I(serdes_rxdata_i[85]),
+	.O(rx_data_o[85])
+);
+IBUF gowin_buf_175 (
+	.I(serdes_rxdata_i[86]),
+	.O(rx_data_o[86])
+);
+IBUF gowin_buf_176 (
+	.I(serdes_rxdata_i[87]),
+	.O(rx_data_o[87])
+);
+IBUF gowin_buf_177 (
+	.I(drp_clk_i),
+	.O(drp_clk_o)
+);
+IBUF gowin_buf_178 (
+	.I(drp_ready_i),
+	.O(drp_ready_o)
+);
+IBUF gowin_buf_179 (
+	.I(drp_rdvld_i),
+	.O(drp_rdvld_o)
+);
+IBUF gowin_buf_180 (
+	.I(drp_rddata_i[0]),
+	.O(drp_rddata_o[0])
+);
+IBUF gowin_buf_181 (
+	.I(drp_rddata_i[1]),
+	.O(drp_rddata_o[1])
+);
+IBUF gowin_buf_182 (
+	.I(drp_rddata_i[2]),
+	.O(drp_rddata_o[2])
+);
+IBUF gowin_buf_183 (
+	.I(drp_rddata_i[3]),
+	.O(drp_rddata_o[3])
+);
+IBUF gowin_buf_184 (
+	.I(drp_rddata_i[4]),
+	.O(drp_rddata_o[4])
+);
+IBUF gowin_buf_185 (
+	.I(drp_rddata_i[5]),
+	.O(drp_rddata_o[5])
+);
+IBUF gowin_buf_186 (
+	.I(drp_rddata_i[6]),
+	.O(drp_rddata_o[6])
+);
+IBUF gowin_buf_187 (
+	.I(drp_rddata_i[7]),
+	.O(drp_rddata_o[7])
+);
+IBUF gowin_buf_188 (
+	.I(drp_rddata_i[8]),
+	.O(drp_rddata_o[8])
+);
+IBUF gowin_buf_189 (
+	.I(drp_rddata_i[9]),
+	.O(drp_rddata_o[9])
+);
+IBUF gowin_buf_190 (
+	.I(drp_rddata_i[10]),
+	.O(drp_rddata_o[10])
+);
+IBUF gowin_buf_191 (
+	.I(drp_rddata_i[11]),
+	.O(drp_rddata_o[11])
+);
+IBUF gowin_buf_192 (
+	.I(drp_rddata_i[12]),
+	.O(drp_rddata_o[12])
+);
+IBUF gowin_buf_193 (
+	.I(drp_rddata_i[13]),
+	.O(drp_rddata_o[13])
+);
+IBUF gowin_buf_194 (
+	.I(drp_rddata_i[14]),
+	.O(drp_rddata_o[14])
+);
+IBUF gowin_buf_195 (
+	.I(drp_rddata_i[15]),
+	.O(drp_rddata_o[15])
+);
+IBUF gowin_buf_196 (
+	.I(drp_rddata_i[16]),
+	.O(drp_rddata_o[16])
+);
+IBUF gowin_buf_197 (
+	.I(drp_rddata_i[17]),
+	.O(drp_rddata_o[17])
+);
+IBUF gowin_buf_198 (
+	.I(drp_rddata_i[18]),
+	.O(drp_rddata_o[18])
+);
+IBUF gowin_buf_199 (
+	.I(drp_rddata_i[19]),
+	.O(drp_rddata_o[19])
+);
+IBUF gowin_buf_200 (
+	.I(drp_rddata_i[20]),
+	.O(drp_rddata_o[20])
+);
+IBUF gowin_buf_201 (
+	.I(drp_rddata_i[21]),
+	.O(drp_rddata_o[21])
+);
+IBUF gowin_buf_202 (
+	.I(drp_rddata_i[22]),
+	.O(drp_rddata_o[22])
+);
+IBUF gowin_buf_203 (
+	.I(drp_rddata_i[23]),
+	.O(drp_rddata_o[23])
+);
+IBUF gowin_buf_204 (
+	.I(drp_rddata_i[24]),
+	.O(drp_rddata_o[24])
+);
+IBUF gowin_buf_205 (
+	.I(drp_rddata_i[25]),
+	.O(drp_rddata_o[25])
+);
+IBUF gowin_buf_206 (
+	.I(drp_rddata_i[26]),
+	.O(drp_rddata_o[26])
+);
+IBUF gowin_buf_207 (
+	.I(drp_rddata_i[27]),
+	.O(drp_rddata_o[27])
+);
+IBUF gowin_buf_208 (
+	.I(drp_rddata_i[28]),
+	.O(drp_rddata_o[28])
+);
+IBUF gowin_buf_209 (
+	.I(drp_rddata_i[29]),
+	.O(drp_rddata_o[29])
+);
+IBUF gowin_buf_210 (
+	.I(drp_rddata_i[30]),
+	.O(drp_rddata_o[30])
+);
+IBUF gowin_buf_211 (
+	.I(drp_rddata_i[31]),
+	.O(drp_rddata_o[31])
+);
+IBUF gowin_buf_212 (
+	.I(drp_resp_i),
+	.O(drp_resp_o)
+);
+IBUF gowin_buf_213 (
+	.I(drp_addr_i[0]),
+	.O(drp_addr_o[0])
+);
+IBUF gowin_buf_214 (
+	.I(drp_addr_i[1]),
+	.O(drp_addr_o[1])
+);
+IBUF gowin_buf_215 (
+	.I(drp_addr_i[2]),
+	.O(drp_addr_o[2])
+);
+IBUF gowin_buf_216 (
+	.I(drp_addr_i[3]),
+	.O(drp_addr_o[3])
+);
+IBUF gowin_buf_217 (
+	.I(drp_addr_i[4]),
+	.O(drp_addr_o[4])
+);
+IBUF gowin_buf_218 (
+	.I(drp_addr_i[5]),
+	.O(drp_addr_o[5])
+);
+IBUF gowin_buf_219 (
+	.I(drp_addr_i[6]),
+	.O(drp_addr_o[6])
+);
+IBUF gowin_buf_220 (
+	.I(drp_addr_i[7]),
+	.O(drp_addr_o[7])
+);
+IBUF gowin_buf_221 (
+	.I(drp_addr_i[8]),
+	.O(drp_addr_o[8])
+);
+IBUF gowin_buf_222 (
+	.I(drp_addr_i[9]),
+	.O(drp_addr_o[9])
+);
+IBUF gowin_buf_223 (
+	.I(drp_addr_i[10]),
+	.O(drp_addr_o[10])
+);
+IBUF gowin_buf_224 (
+	.I(drp_addr_i[11]),
+	.O(drp_addr_o[11])
+);
+IBUF gowin_buf_225 (
+	.I(drp_addr_i[12]),
+	.O(drp_addr_o[12])
+);
+IBUF gowin_buf_226 (
+	.I(drp_addr_i[13]),
+	.O(drp_addr_o[13])
+);
+IBUF gowin_buf_227 (
+	.I(drp_addr_i[14]),
+	.O(drp_addr_o[14])
+);
+IBUF gowin_buf_228 (
+	.I(drp_addr_i[15]),
+	.O(drp_addr_o[15])
+);
+IBUF gowin_buf_229 (
+	.I(drp_addr_i[16]),
+	.O(drp_addr_o[16])
+);
+IBUF gowin_buf_230 (
+	.I(drp_addr_i[17]),
+	.O(drp_addr_o[17])
+);
+IBUF gowin_buf_231 (
+	.I(drp_addr_i[18]),
+	.O(drp_addr_o[18])
+);
+IBUF gowin_buf_232 (
+	.I(drp_addr_i[19]),
+	.O(drp_addr_o[19])
+);
+IBUF gowin_buf_233 (
+	.I(drp_addr_i[20]),
+	.O(drp_addr_o[20])
+);
+IBUF gowin_buf_234 (
+	.I(drp_addr_i[21]),
+	.O(drp_addr_o[21])
+);
+IBUF gowin_buf_235 (
+	.I(drp_addr_i[22]),
+	.O(drp_addr_o[22])
+);
+IBUF gowin_buf_236 (
+	.I(drp_addr_i[23]),
+	.O(drp_addr_o[23])
+);
+IBUF gowin_buf_237 (
+	.I(drp_wren_i),
+	.O(drp_wren_o)
+);
+IBUF gowin_buf_238 (
+	.I(drp_wrdata_i[0]),
+	.O(drp_wrdata_o[0])
+);
+IBUF gowin_buf_239 (
+	.I(drp_wrdata_i[1]),
+	.O(drp_wrdata_o[1])
+);
+IBUF gowin_buf_240 (
+	.I(drp_wrdata_i[2]),
+	.O(drp_wrdata_o[2])
+);
+IBUF gowin_buf_241 (
+	.I(drp_wrdata_i[3]),
+	.O(drp_wrdata_o[3])
+);
+IBUF gowin_buf_242 (
+	.I(drp_wrdata_i[4]),
+	.O(drp_wrdata_o[4])
+);
+IBUF gowin_buf_243 (
+	.I(drp_wrdata_i[5]),
+	.O(drp_wrdata_o[5])
+);
+IBUF gowin_buf_244 (
+	.I(drp_wrdata_i[6]),
+	.O(drp_wrdata_o[6])
+);
+IBUF gowin_buf_245 (
+	.I(drp_wrdata_i[7]),
+	.O(drp_wrdata_o[7])
+);
+IBUF gowin_buf_246 (
+	.I(drp_wrdata_i[8]),
+	.O(drp_wrdata_o[8])
+);
+IBUF gowin_buf_247 (
+	.I(drp_wrdata_i[9]),
+	.O(drp_wrdata_o[9])
+);
+IBUF gowin_buf_248 (
+	.I(drp_wrdata_i[10]),
+	.O(drp_wrdata_o[10])
+);
+IBUF gowin_buf_249 (
+	.I(drp_wrdata_i[11]),
+	.O(drp_wrdata_o[11])
+);
+IBUF gowin_buf_250 (
+	.I(drp_wrdata_i[12]),
+	.O(drp_wrdata_o[12])
+);
+IBUF gowin_buf_251 (
+	.I(drp_wrdata_i[13]),
+	.O(drp_wrdata_o[13])
+);
+IBUF gowin_buf_252 (
+	.I(drp_wrdata_i[14]),
+	.O(drp_wrdata_o[14])
+);
+IBUF gowin_buf_253 (
+	.I(drp_wrdata_i[15]),
+	.O(drp_wrdata_o[15])
+);
+IBUF gowin_buf_254 (
+	.I(drp_wrdata_i[16]),
+	.O(drp_wrdata_o[16])
+);
+IBUF gowin_buf_255 (
+	.I(drp_wrdata_i[17]),
+	.O(drp_wrdata_o[17])
+);
+IBUF gowin_buf_256 (
+	.I(drp_wrdata_i[18]),
+	.O(drp_wrdata_o[18])
+);
+IBUF gowin_buf_257 (
+	.I(drp_wrdata_i[19]),
+	.O(drp_wrdata_o[19])
+);
+IBUF gowin_buf_258 (
+	.I(drp_wrdata_i[20]),
+	.O(drp_wrdata_o[20])
+);
+IBUF gowin_buf_259 (
+	.I(drp_wrdata_i[21]),
+	.O(drp_wrdata_o[21])
+);
+IBUF gowin_buf_260 (
+	.I(drp_wrdata_i[22]),
+	.O(drp_wrdata_o[22])
+);
+IBUF gowin_buf_261 (
+	.I(drp_wrdata_i[23]),
+	.O(drp_wrdata_o[23])
+);
+IBUF gowin_buf_262 (
+	.I(drp_wrdata_i[24]),
+	.O(drp_wrdata_o[24])
+);
+IBUF gowin_buf_263 (
+	.I(drp_wrdata_i[25]),
+	.O(drp_wrdata_o[25])
+);
+IBUF gowin_buf_264 (
+	.I(drp_wrdata_i[26]),
+	.O(drp_wrdata_o[26])
+);
+IBUF gowin_buf_265 (
+	.I(drp_wrdata_i[27]),
+	.O(drp_wrdata_o[27])
+);
+IBUF gowin_buf_266 (
+	.I(drp_wrdata_i[28]),
+	.O(drp_wrdata_o[28])
+);
+IBUF gowin_buf_267 (
+	.I(drp_wrdata_i[29]),
+	.O(drp_wrdata_o[29])
+);
+IBUF gowin_buf_268 (
+	.I(drp_wrdata_i[30]),
+	.O(drp_wrdata_o[30])
+);
+IBUF gowin_buf_269 (
+	.I(drp_wrdata_i[31]),
+	.O(drp_wrdata_o[31])
+);
+IBUF gowin_buf_270 (
+	.I(drp_strb_i[0]),
+	.O(drp_strb_o[0])
+);
+IBUF gowin_buf_271 (
+	.I(drp_strb_i[1]),
+	.O(drp_strb_o[1])
+);
+IBUF gowin_buf_272 (
+	.I(drp_strb_i[2]),
+	.O(drp_strb_o[2])
+);
+IBUF gowin_buf_273 (
+	.I(drp_strb_i[3]),
+	.O(drp_strb_o[3])
+);
+IBUF gowin_buf_274 (
+	.I(drp_strb_i[4]),
+	.O(drp_strb_o[4])
+);
+IBUF gowin_buf_275 (
+	.I(drp_strb_i[5]),
+	.O(drp_strb_o[5])
+);
+IBUF gowin_buf_276 (
+	.I(drp_strb_i[6]),
+	.O(drp_strb_o[6])
+);
+IBUF gowin_buf_277 (
+	.I(drp_strb_i[7]),
+	.O(drp_strb_o[7])
+);
+IBUF gowin_buf_278 (
+	.I(drp_rden_i),
+	.O(drp_rden_o)
+);
+endmodule
